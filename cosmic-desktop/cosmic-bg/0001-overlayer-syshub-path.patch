@@ -1,10 +1,12 @@
+diff --git a/config/src/lib.rs b/config/src/lib.rs
+index 5f6df25..a329170 100644
 --- a/config/src/lib.rs
 +++ b/config/src/lib.rs
-@@ -141,7 +141,7 @@
+@@ -268,7 +268,7 @@ impl Entry {
          Self {
              output: String::from("all"),
              source: Source::Path(PathBuf::from(
--                "/usr/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg",
+-                "/usr/share/backgrounds/cosmic/system76-cosmic-dark.png",
 +                "/overlayer/syshub/share/backgrounds/cosmic/earth_from_orbit.jpg",
              )),
              filter_by_theme: true,
