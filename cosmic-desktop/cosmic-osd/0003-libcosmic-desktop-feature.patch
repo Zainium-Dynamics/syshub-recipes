@@ -1,10 +1,12 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 8cf40c2..7aa3450 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -19,6 +19,7 @@
+@@ -23,6 +23,7 @@ cosmic-launch = { git = "https://github.com/pop-os/libcosmic", features = [
  libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = false, features = [
      "autosize",
      "dbus-config",
 +    "desktop",
-     "desktop-systemd-scope",
      "tokio",
      "wayland",
+     "multi-window",

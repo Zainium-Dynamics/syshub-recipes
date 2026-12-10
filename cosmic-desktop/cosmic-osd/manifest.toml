@@ -2,7 +2,7 @@
 
 [package]
 name             = "cosmic-osd"
-version          = "1.11.0"
+version          = "1.12.0"
 description      = "COSMIC on-screen-display daemon, systemd/dbus/flatpak free"
 license          = "GPL-3.0-or-later"
 maintainer       = "Ali Zain <alizain@zainiumdynamics.tech>"

@@ -1,11 +1,11 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-osd
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/cosmic-osd/archive/refs/tags/epoch-$pkgver.tar.gz
 0002-overlayer-syshub-path.patch
 0003-libcosmic-desktop-feature.patch"
-sha256sums="98f049d10e9746ae9751d10d556eff73b7270d7d99861445ab9171bd140ba416  epoch-$pkgver.tar.gz"
+sha256sums="d4285833dad6bd7ce273b79a92c6af6d3920a6607a3f6e17dc51d7ca8ecadd52  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev"
 
 build() {
