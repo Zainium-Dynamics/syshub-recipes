@@ -1,0 +1,37 @@
+maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+pkgname=libXfont2
+pkgver=2.0.7
+pkgrel=0
+subpackages="libXfont2-dev"
+source="https://xorg.freedesktop.org/archive/individual/lib/libXfont2-$pkgver.tar.xz"
+sha256sums="8b7b82fdeba48769b69433e8e3fbb984a5f6bf368b0d5f47abeec49de3e58efb  libXfont2-$pkgver.tar.xz"
+# X.Org release tarball ships a generated configure, so no util-macros/autoreconf.
+# Needs libfontenc + freetype at build and runtime; xtrans + xorgproto are build-only headers.
+needs_toolchain="gcc-musl xorgproto xtrans zlib zlib-dev freetype freetype-dev libfontenc libfontenc-dev"
+makedepends="pkgconf"
+
+build() {
+    export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    ./configure \
+        --prefix=/overlayer/syshub \
+        --sysconfdir=/overlayer/syshub/etc \
+        --localstatedir=/overlayer/syshub/var \
+        --disable-static \
+        --disable-devel-docs
+    make
+    DESTDIR="$(pwd)/_zexbuild-install" make install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    find "$inst/lib" -maxdepth 1 -name 'lib*.so*' -exec cp -P {} "$PAYLOAD_DIR/lib/" \;
+    :
+}
+
+dev() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/lib/pkgconfig"
+    cp -a "$inst"/include/. "$PAYLOAD_DIR/include/" 2>/dev/null || true
+    cp -a "$inst"/lib/pkgconfig/. "$PAYLOAD_DIR/lib/pkgconfig/" 2>/dev/null || true
+}
