@@ -1,6 +1,8 @@
+diff --git a/i18n/en/cosmic_store.ftl b/i18n/en/cosmic_store.ftl
+index bf7f822..4f0e586 100644
 --- a/i18n/en/cosmic_store.ftl
 +++ b/i18n/en/cosmic_store.ftl
-@@ -7,6 +7,8 @@
+@@ -7,6 +7,8 @@ cancel = Cancel
  check-for-updates = Check for updates
  checking-for-updates = Checking for updates...
  loading = Loading...
@@ -9,9 +11,11 @@
  close = Close
  install = Install
  no-installed-applications = No installed applications.
+diff --git a/src/backend/flatpak.rs b/src/backend/flatpak.rs
+index 4d9188e..c4ebd64 100644
 --- a/src/backend/flatpak.rs
 +++ b/src/backend/flatpak.rs
-@@ -8,7 +8,7 @@
+@@ -8,7 +8,7 @@ use std::{
      fmt::Write,
      fs, ptr,
      rc::Rc,
@@ -20,7 +24,7 @@
  };
  
  use super::{Backend, Package};
-@@ -64,7 +64,8 @@
+@@ -62,7 +62,8 @@ impl Flatpak {
              };
  
              // Update appstream if not found
@@ -30,9 +34,9 @@
              if !update_appstream
                  && let Some(age) = remote
                      .appstream_timestamp(None)
-@@ -80,16 +81,29 @@
+@@ -78,16 +79,30 @@ impl Flatpak {
  
-             if update_appstream {
+             if update_appstream && !remote.is_disabled() {
                  log::info!("updating appstream data for remote {:?}", remote);
 -                match inst.update_appstream_sync(&remote_name, None, Cancellable::NONE) {
 -                    Ok(()) => {}
@@ -42,6 +46,7 @@
 -                            remote,
 -                            err
 -                        );
++                use std::sync::atomic::Ordering;
 +                // without a first catalog there is nothing to show, so a network hiccup gets retried
 +                let attempts = if first_download { 3 } else { 1 };
 +                if first_download {
@@ -68,9 +73,11 @@
              }
  
              let mut paths = Vec::new();
+diff --git a/src/backend/mod.rs b/src/backend/mod.rs
+index 9cc6c9a..d5fd2ec 100644
 --- a/src/backend/mod.rs
 +++ b/src/backend/mod.rs
-@@ -4,10 +4,18 @@
+@@ -4,10 +4,18 @@ use std::{
      collections::{BTreeMap, HashMap},
      error::Error,
      fmt,
@@ -90,9 +97,11 @@
  use crate::{AppId, AppInfo, AppstreamCache, GStreamerCodec, Operation};
  
  /// Enum representing the available backend types
+diff --git a/src/view.rs b/src/view.rs
+index 84f4620..5288059 100644
 --- a/src/view.rs
 +++ b/src/view.rs
-@@ -161,6 +161,21 @@
+@@ -161,6 +161,21 @@ impl Package {
  }
  
  impl App {
@@ -114,7 +123,7 @@
      fn loading_indicator(&self, text: &str) -> Element<'_, Message> {
          widget::column::with_capacity(2)
              .push(widget::indeterminate_circular())
-@@ -874,7 +889,7 @@
+@@ -874,7 +889,7 @@ impl App {
                                      None => {
                                          // Show loading indicator
                                          return column
@@ -123,7 +132,7 @@
                                              .height(Length::Fixed(size.height))
                                              .into();
                                      }
-@@ -884,7 +899,7 @@
+@@ -884,7 +899,7 @@ impl App {
                              None => {
                                  // Show loading indicator if no results yet
                                  if self.explore_results.is_empty() {
@@ -132,7 +141,7 @@
                                          .height(Length::Fixed(size.height))
                                          .into()
                                  } else {
-@@ -1192,7 +1207,7 @@
+@@ -1192,7 +1207,7 @@ impl App {
                                      widget::container(widget::text::title2(nav_page.title()))
                                          .padding(title_padding),
                                  )

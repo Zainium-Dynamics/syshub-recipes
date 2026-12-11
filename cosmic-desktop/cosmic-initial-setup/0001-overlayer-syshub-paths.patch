@@ -1,17 +1,8 @@
---- a/src/page/appearance.rs
-+++ b/src/page/appearance.rs
-@@ -104,7 +104,7 @@
-         #[cfg(feature = "nixos")]
-         let themes_dir_path = "/run/current-system/sw/share/cosmic-themes/";
-         #[cfg(not(feature = "nixos"))]
--        let themes_dir_path = "/usr/share/cosmic-themes/";
-+        let themes_dir_path = "/overlayer/syshub/share/cosmic-themes/";
-         if let Ok(directory) = std::fs::read_dir(themes_dir_path) {
-             let mut extra_themes = BTreeSet::new();
-             let mut buffer = Vec::with_capacity(8 * 1024);
+diff --git a/src/page/layout.rs b/src/page/layout.rs
+index fe9a193..1992b53 100644
 --- a/src/page/layout.rs
 +++ b/src/page/layout.rs
-@@ -65,7 +65,7 @@
+@@ -65,7 +65,7 @@ impl super::Page for Page {
          #[cfg(feature = "nixos")]
          let layouts_dir_path = "/run/current-system/sw/share/cosmic-layouts/";
          #[cfg(not(feature = "nixos"))]
@@ -20,9 +11,11 @@
          let Ok(layouts_dir) = std::fs::read_dir(layouts_dir_path) else {
              return cosmic::Task::none();
          };
+diff --git a/src/page/user.rs b/src/page/user.rs
+index c8b5a48..3fca574 100644
 --- a/src/page/user.rs
 +++ b/src/page/user.rs
-@@ -17,7 +17,7 @@
+@@ -17,7 +17,7 @@ use std::sync::Arc;
  use url::Url;
  use zbus_polkit::policykit1::CheckAuthorizationFlags;
  
@@ -31,7 +24,7 @@
  const USERS_ADMIN_POLKIT_POLICY_ID: &str = "com.system76.CosmicSettings.Users.Admin";
  
  #[derive(Clone, Debug, PartialEq, Eq)]
-@@ -353,7 +353,7 @@
+@@ -354,7 +354,7 @@ fn hash_password(password_plain: &str) -> String {
  // For now, just grabbing what we need
  fn get_encrypt_method() -> String {
      let mut value = String::new();

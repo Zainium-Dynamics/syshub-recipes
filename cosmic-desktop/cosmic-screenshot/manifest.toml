@@ -2,7 +2,7 @@
 
 [package]
 name             = "cosmic-screenshot"
-version          = "1.11.0"
+version          = "1.12.0"
 description      = "COSMIC screenshot utility, systemd/dbus/flatpak free, real Zainium branding"
 license          = "GPL-3.0-only"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"

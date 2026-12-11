@@ -1,6 +1,8 @@
+diff --git a/src/backend/flatpak.rs b/src/backend/flatpak.rs
+index c4ebd64..be2a7b4 100644
 --- a/src/backend/flatpak.rs
 +++ b/src/backend/flatpak.rs
-@@ -79,6 +79,26 @@ impl Flatpak {
+@@ -77,6 +77,26 @@ impl Flatpak {
                  update_appstream = true;
              }
  
@@ -24,6 +26,6 @@
 +                });
 +            }
 +
-             if update_appstream {
+             if update_appstream && !remote.is_disabled() {
                  log::info!("updating appstream data for remote {:?}", remote);
-                 // without a first catalog there is nothing to show, so a network hiccup gets retried
+                 use std::sync::atomic::Ordering;

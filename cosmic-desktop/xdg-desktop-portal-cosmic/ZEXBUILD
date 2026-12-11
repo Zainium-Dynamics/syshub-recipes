@@ -1,11 +1,11 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=xdg-desktop-portal-cosmic
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/xdg-desktop-portal-cosmic/archive/refs/tags/epoch-$pkgver.tar.gz
 0002-overlayer-syshub-path.patch
 0003-widget-screenshot-syshub-path.patch"
-sha256sums="5befa4beda6ee231ebaa553b3db53d794500b5646de385fd1f576a7406242f16  epoch-$pkgver.tar.gz"
+sha256sums="0d858c7e4402217b22c766df0d0df347015d5dbf0d6e1f5ad36e619db64cc5dd  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev glib-dev dbus-dev pipewire-dev mesa-dev clang-libclang findutils"
 
 build() {
