@@ -1,9 +1,9 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-viewer
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/cosmic-viewer/archive/refs/tags/epoch-$pkgver.tar.gz"
-sha256sums="9143d8fa1f5e88144b9ab44ebb2f9fee73498fece4a68dda7492866a2cecd691  epoch-$pkgver.tar.gz"
+sha256sums="e6c3f6f5682d96d20289f008fee2874ef6c348cc0f9add531eb44ea3fec92038  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf cmake nasm libxkbcommon-dev wayland-dev zlib-dev"
 
 build() {

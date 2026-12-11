@@ -1,10 +1,10 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-monitor
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/cosmic-monitor/archive/refs/tags/epoch-$pkgver.tar.gz
 0001-overlayer-syshub-path.patch"
-sha256sums="c63aef9814982fd6dd1a0527c83bbe29c015154dee32a1ac9ce8f84290afd52b  epoch-$pkgver.tar.gz"
+sha256sums="48341c2b17216b7dbd084cb3b09ad0665f60b65856548a9aff7755834500cd4d  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev"
 
 build() {
