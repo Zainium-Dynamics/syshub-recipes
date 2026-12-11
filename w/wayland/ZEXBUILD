@@ -1,13 +1,19 @@
-maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=wayland
 pkgver=1.26.0
-pkgrel=0
+pkgrel=1
 subpackages="wayland-dev"
 source="https://gitlab.freedesktop.org/wayland/wayland/-/releases/$pkgver/downloads/wayland-$pkgver.tar.xz"
 sha256sums="64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3  wayland-$pkgver.tar.xz"
-makedepends="expat-dev libffi-dev"
+makedepends="meson ninja pkgconf"
+needs_toolchain="expat expat-dev libffi libffi-dev libxml2 libxml2-dev"
 
 build() {
+    # Zainium libraries only (no Alpine)
+    export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig"
+    export CPPFLAGS="-I/overlayer/syshub/include ${CPPFLAGS:-}"
+    export CFLAGS="-I/overlayer/syshub/include ${CFLAGS:-}"
+    export LDFLAGS="-L/overlayer/syshub/lib ${LDFLAGS:-}"
     meson setup builddir \
         --prefix=/overlayer/syshub \
         --libdir=/overlayer/syshub/lib \
