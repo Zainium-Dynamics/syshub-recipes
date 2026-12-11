@@ -7,7 +7,7 @@ source="https://github.com/pop-os/cosmic-store/archive/refs/tags/epoch-$pkgver.t
 0003-first-catalog-status.patch
 0004-background-appstream-refresh.patch"
 makedepends="rustup just pkgconf cmake"
-needs_toolchain="flatpak flatpak-dev glib glib-dev libxkbcommon libxkbcommon-dev wayland wayland-dev libxml2 libxml2-dev"
+needs_toolchain="flatpak flatpak-dev glib glib-dev pcre2 pcre2-dev libffi libffi-dev zlib zlib-dev gettext gettext-dev libxkbcommon libxkbcommon-dev wayland wayland-dev libxml2 libxml2-dev"
 
 # Upstream default features: flatpak is the only backend compiled in.
 build() {
