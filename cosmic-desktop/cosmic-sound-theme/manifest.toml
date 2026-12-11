@@ -2,7 +2,7 @@
 
 [package]
 name             = "cosmic-sound-theme"
-version          = "1.11.0"
+version          = "1.12.0"
 description      = "Sound theme for the COSMIC Desktop Environment"
 license          = "CC-BY-SA-4.0"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"

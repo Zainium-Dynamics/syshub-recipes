@@ -2,7 +2,7 @@
 
 [package]
 name             = "cosmic-term"
-version          = "1.11.0"
+version          = "1.12.0"
 description      = "Terminal emulator for the COSMIC Desktop Environment, with Zainium oxienv resolution"
 license          = "GPL-3.0-only"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"

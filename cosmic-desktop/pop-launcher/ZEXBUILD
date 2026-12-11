@@ -1,13 +1,13 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=pop-launcher
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/launcher/archive/refs/tags/epoch-$pkgver.tar.gz
 0001-overlayer-syshub-paths.patch
 0002-terminal-plugin-syshub-fallback.patch
 0003-zainium-source-labels.patch
 0004-etc-pop-launcher-syshub-path.patch"
-sha256sums="5c36c3304c48c047b5b6a1ae645f0ceb44447aec82db862fb93be6184af3fdc7  epoch-$pkgver.tar.gz"
+sha256sums="2d3a8d31b374db5661062623bc86d64ea9b09d28aff65f8f4cd71f44dd74c941  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev libevdev-dev"
 
 build() {

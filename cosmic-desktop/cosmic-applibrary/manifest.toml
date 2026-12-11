@@ -2,7 +2,7 @@
 
 [package]
 name             = "cosmic-applibrary"
-version          = "1.11.0"
+version          = "1.12.0"
 description      = "COSMIC app library launcher, systemd/dbus/flatpak free"
 license          = "GPL-3.0-only"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"

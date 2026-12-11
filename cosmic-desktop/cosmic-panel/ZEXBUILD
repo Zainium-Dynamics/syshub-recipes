@@ -1,9 +1,9 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-panel
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/cosmic-panel/archive/refs/tags/epoch-$pkgver.tar.gz"
-sha256sums="ef0de256580e1f1600c5a662179862976ba0b8475b45e99e9eb2713bed8e1007  epoch-$pkgver.tar.gz"
+sha256sums="31af1d7001e7b412cb5df70305da499547ebcd7f0d2d52906f9d9b790a72afc7  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev appstream-glib desktop-file-utils findutils intltool wayland-protocols"
 
 build() {

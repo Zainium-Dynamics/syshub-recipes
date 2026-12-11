@@ -1,7 +1,7 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-session
-pkgver=1.11.0
-pkgrel=1
+pkgver=1.12.0
+pkgrel=0
 source="https://github.com/pop-os/cosmic-session/archive/refs/tags/epoch-$pkgver.tar.gz
 0003-overlayer-syshub-path.patch
 0004-desktop-file-path.patch
@@ -10,10 +10,9 @@ source="https://github.com/pop-os/cosmic-session/archive/refs/tags/epoch-$pkgver
 0007-etc-xdg-autostart-syshub-path.patch
 0008-start-cosmic-shebang-syshub-path.patch
 0009-start-cosmic-bg-first.patch
-0010-start-cosmic-import-set-variables-only.patch
 0011-dconf-profile-syshub-path.patch
 zainium-mimeapps.list"
-sha256sums="0c3d3e1f0ef534a063621932cdcc15c8af258df5c12ce6023615dc33222ebca5  epoch-$pkgver.tar.gz"
+sha256sums="b193591595716052a77c8b3620c31bc447725394ce4a78ebcd43ca630a51006e  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev"
 
 build() {
@@ -38,8 +37,6 @@ build() {
     patch -p1 < ../0008-start-cosmic-shebang-syshub-path.patch
     # cosmic-bg first, so the wallpaper replaces the compositor's black screen sooner
     patch -p1 < ../0009-start-cosmic-bg-first.patch
-    # no "SSH_AUTH_SOCK not set" warning on the screen between the greeter and the desktop
-    patch -p1 < ../0010-start-cosmic-import-set-variables-only.patch
     # DCONF_PROFILE as a full path, as on the installed system
     patch -p1 < ../0011-dconf-profile-syshub-path.patch
 

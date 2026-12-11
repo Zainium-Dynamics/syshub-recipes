@@ -1,9 +1,9 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-notifications
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/cosmic-notifications/archive/refs/tags/epoch-$pkgver.tar.gz"
-sha256sums="1874d0b5d67a0c6f1c1415f36a094faaac9c82f3ddf4eeb5061c516d778598c8  epoch-$pkgver.tar.gz"
+sha256sums="67d8d569a147bdc6e5e62056fdb075e63f27a1c091e16157bf05a63691ce84be  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev"
 
 build() {

@@ -1,10 +1,10 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=cosmic-workspaces-epoch
-pkgver=1.11.0
+pkgver=1.12.0
 pkgrel=0
 source="https://github.com/pop-os/cosmic-workspaces-epoch/archive/refs/tags/epoch-$pkgver.tar.gz
 0001-shell-spawn-syshub-path.patch"
-sha256sums="4dad3cd1fffe5b377c84948598c666493e5a053e6e1105a958f20a73bea92eab  epoch-$pkgver.tar.gz"
+sha256sums="853db058e4285ea85ca39d82a72a31d90fcc72de663ac1154db851b9cb2ccb19  epoch-$pkgver.tar.gz"
 makedepends="rustup just pkgconf eudev-dev libinput-dev libxkbcommon-dev wayland-dev desktop-file-utils mesa-dev wayland-protocols"
 
 build() {
