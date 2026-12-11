@@ -1,11 +1,11 @@
-maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=llvm
 pkgver=22.1.8
-pkgrel=2
+pkgrel=3
 subpackages="llvm-dev clang"
 source="https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-$pkgver.tar.gz"
 sha256sums="ad18b70e287954c3d62bc7e0b86e7b7af2adf87bcfce21c15fe717f101d7aace  llvmorg-$pkgver.tar.gz"
-makedepends="libffi-dev zlib-dev zstd-dev binutils-dev curl-dev libxml2-dev cmake python3 samurai"
+makedepends="libffi-dev zlib-dev zstd-dev binutils-dev curl-dev cmake python3 samurai"
 
 # install-prefix.patch / llvm-stack-size.patch: real, from Alpine's own
 # llvm22 APKBUILD (musl stack-size tuning + a real cmake install-prefix
@@ -34,6 +34,7 @@ build() {
         -DLLVM_ENABLE_EH=ON \
         -DLLVM_ENABLE_FFI=FORCE_ON \
         -DLLVM_ENABLE_LIBEDIT=OFF \
+        -DLLVM_ENABLE_LIBXML2=OFF \
         -DLLVM_ENABLE_PIC=ON \
         -DLLVM_ENABLE_RTTI=ON \
         -DLLVM_ENABLE_SPHINX=OFF \
