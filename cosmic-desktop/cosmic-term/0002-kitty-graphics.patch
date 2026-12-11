@@ -2,14 +2,10 @@ diff --git a/Cargo.toml b/Cargo.toml
 index 26f2d14..9f301a7 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -8,6 +8,14 @@ rust-version = "1.93"
- 
+@@ -8,6 +8,10 @@ rust-version = "1.93"
+
  [dependencies]
  alacritty_terminal = "0.26.0"
-+# kitty graphics (src/graphics.rs)
-+base64 = "0.22"
-+image = { version = "0.25", default-features = false, features = ["png"] }
-+polling = "3"
 +# kitty graphics (src/graphics.rs)
 +base64 = "0.22"
 +image = { version = "0.25", default-features = false, features = ["png"] }
