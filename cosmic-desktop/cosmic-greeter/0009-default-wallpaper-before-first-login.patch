@@ -10,17 +10,20 @@ index b71938a..f3478d8 100644
          match cosmic_bg_config::state::State::state() {
              Ok(helper) => match cosmic_bg_config::state::State::get_entry(&helper) {
                  Ok(state) => {
-@@ -252,6 +251,14 @@ impl UserData {
+@@ -252,6 +251,17 @@ impl UserData {
                  tracing::error!("failed to create cosmic-bg state helper: {:?}", err);
              }
          }
-+        // no wallpaper state yet (the user has never logged in): the user's background
-+        // config, which falls back to the system's default wallpaper
++        // no wallpaper state yet (the user has never logged in): use the Zainium
++        // default wallpaper (earth_from_orbit) for every output
 +        if self.bg_state.wallpapers.is_empty() {
-+            if let Ok(context) = cosmic_bg_config::context() {
-+                let entry = context.default_background();
-+                self.bg_state.wallpapers.push((entry.output, entry.source));
-+            }
++            self.bg_state.wallpapers.push((
++                "all".to_string(),
++                BgSource::Path(
++                    Path::new("/overlayer/syshub/share/backgrounds/cosmic/earth_from_orbit.jpg")
++                        .to_path_buf(),
++                ),
++            ));
 +        }
          if self.bg_state.wallpapers.is_empty() {
              self.bg_state.wallpapers.push((
