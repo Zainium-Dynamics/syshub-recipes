@@ -1,12 +1,20 @@
-maintainer="Ali Zain <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=cosmic-store
 pkgver=1.12.0
-pkgrel=0
+pkgrel=1
 source="https://github.com/pop-os/cosmic-store/archive/refs/tags/epoch-$pkgver.tar.gz
 0001-appstream-zainium-paths.patch
 0003-first-catalog-status.patch
 0004-background-appstream-refresh.patch"
-makedepends="rustup just pkgconf cmake flatpak-dev glib-dev libxkbcommon-dev wayland-dev"
+makedepends="rustup just pkgconf cmake"
+# full libflatpak link closure, Zainium only (mirrors flatpak's own deps) + GUI libs
+needs_toolchain="flatpak flatpak-dev glib glib-dev pcre2 pcre2-dev libffi libffi-dev zlib zlib-dev gettext gettext-dev
+    xz xz-dev openssl acl expat libucontext libcap libcap-dev libarchive libarchive-dev curl curl-dev
+    libxml2 libxml2-dev zstd zstd-dev libseccomp libseccomp-dev polkit polkit-dev systemd systemd-dev
+    libostree libostree-dev appstream appstream-dev gdk-pixbuf gdk-pixbuf-dev libpng libpng-dev libjpeg-turbo libjpeg-turbo-dev
+    libgpg-error libgpg-error-dev libassuan libassuan-dev libgcrypt libgcrypt-dev gnupg gpgme gpgme-dev json-glib json-glib-dev fuse3 fuse3-dev
+    bzip2 bzip2-dev lz4 lz4-dev libfyaml libfyaml-dev libxmlb libxmlb-dev
+    libxkbcommon libxkbcommon-dev wayland wayland-dev"
 
 # Upstream default features: flatpak is the only backend compiled in.
 build() {
@@ -25,11 +33,9 @@ build() {
     export PATH="$HOME/.cargo/bin:$PATH"
     rustup toolchain install nightly --profile minimal --target x86_64-unknown-linux-musl
     export RUSTUP_TOOLCHAIN=nightly
-    # dynamic, against the Alpine -dev libs at build time and the syshub ones at run time
-    # other recipes in the same CI job leave Zainium libraries in /overlayer/syshub; link only
-    # against Alpine's, so libflatpak's own needs (versioned libxml2) resolve from /usr/lib
-    export PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/share/pkgconfig
-    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="${CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS:-} -C target-feature=-crt-static -C relocation-model=dynamic-no-pic -C link-arg=-Wl,-rpath-link,/usr/lib"
+    # Zainium libraries only (no Alpine)
+    export PKG_CONFIG_PATH=/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="${CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS:-} -C target-feature=-crt-static -C relocation-model=dynamic-no-pic -C link-arg=-Wl,-rpath-link,/overlayer/syshub/lib"
     cargo build --release --target x86_64-unknown-linux-musl
 }
 
