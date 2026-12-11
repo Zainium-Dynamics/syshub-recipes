@@ -10,3 +10,25 @@ index cdff105..00d502f 100644
      filter_by_theme: #true,
      rotation_frequency: 3600,
      transition_duration: 500,
+diff --git a/data/dark/v1/all b/data/dark/v1/all
+--- a/data/dark/v1/all
++++ b/data/dark/v1/all
+@@ -1,6 +1,6 @@
+ (
+     output: "all",
+-    source: Path("/usr/share/backgrounds/cosmic/system76-cosmic-dark.png"),
++    source: Path("/overlayer/syshub/share/backgrounds/cosmic/earth_from_orbit.jpg"),
+     filter_by_theme: false,
+     rotation_frequency: 3600,
+     transition_duration: 500,
+diff --git a/data/light/v1/all b/data/light/v1/all
+--- a/data/light/v1/all
++++ b/data/light/v1/all
+@@ -1,6 +1,6 @@
+ (
+     output: "all",
+-    source: Path("/usr/share/backgrounds/cosmic/system76-cosmic-light.png"),
++    source: Path("/overlayer/syshub/share/backgrounds/cosmic/earth_from_orbit.jpg"),
+     filter_by_theme: false,
+     rotation_frequency: 3600,
+     transition_duration: 500,
