@@ -8,7 +8,7 @@ sha256sums="737e612ca36bbdf415a911644eb7592cf9389846847b47fa46dc705bd754d2d7  xw
 makedepends="meson ninja pkgconf python3 wayland-protocols"
 # No glamor: skips libepoxy/gbm/GL. xkbcomp ships in the base already.
 # libei/liboeffis, selinux, systemd, xdmcp SHA1 are not packaged, so disabled.
-needs_toolchain="gcc-musl xorgproto xtrans wayland wayland-dev wayland-protocols pixman pixman-dev libdrm libdrm-dev libxcvt libxcvt-dev libX11 libX11-dev libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev libxkbfile libxkbfile-dev libfontenc libfontenc-dev libXfont2 libXfont2-dev freetype freetype-dev zlib zlib-dev libffi libffi-dev openssl openssl-dev libxshmfence-static"
+needs_toolchain="gcc-musl xorgproto xtrans wayland wayland-dev wayland-protocols libxml2 pixman pixman-dev libdrm libdrm-dev libxcvt libxcvt-dev libX11 libX11-dev libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev libxkbfile libxkbfile-dev libfontenc libfontenc-dev libXfont2 libXfont2-dev freetype freetype-dev zlib zlib-dev libffi libffi-dev openssl openssl-dev libxshmfence-static"
 
 build() {
     # xserver Popen() hardcodes /bin/sh to run xkbcomp; smithay strips
