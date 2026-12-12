@@ -1,0 +1,16 @@
+Popen() execs the shell to run xkbcomp; Zainium has no /bin. /bin/sh only
+resolves for processes carrying the sys_resolver LD_PRELOAD, and cosmic-comp
+(smithay) strips LD_PRELOAD when spawning Xwayland -- so /bin/sh is not found,
+xkbcomp never runs, keymap compile fails and Xwayland exits 1. Exec the real
+shell path directly.
+
+--- a/os/utils.c
++++ b/os/utils.c
+@@ -1363,6 +1363,6 @@
+             }
+             close(pdes[1]);
+         }
+-        execl("/bin/sh", "sh", "-c", command, (char *) NULL);
++        execl("/overlayer/syshub/bin/sh", "sh", "-c", command, (char *) NULL);
+         _exit(127);
+     }

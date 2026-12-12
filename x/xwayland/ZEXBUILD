@@ -1,8 +1,9 @@
 maintainer="Zainium Dynamics"
 pkgname=xwayland
 pkgver=24.1.6
-pkgrel=0
-source="https://xorg.freedesktop.org/archive/individual/xserver/xwayland-$pkgver.tar.xz"
+pkgrel=1
+source="https://xorg.freedesktop.org/archive/individual/xserver/xwayland-$pkgver.tar.xz
+0001-popen-use-syshub-shell.patch"
 sha256sums="737e612ca36bbdf415a911644eb7592cf9389846847b47fa46dc705bd754d2d7  xwayland-$pkgver.tar.xz"
 makedepends="meson ninja pkgconf python3 wayland-protocols"
 # No glamor: skips libepoxy/gbm/GL. xkbcomp ships in the base already.
@@ -10,6 +11,10 @@ makedepends="meson ninja pkgconf python3 wayland-protocols"
 needs_toolchain="gcc-musl xorgproto xtrans wayland wayland-dev wayland-protocols pixman pixman-dev libdrm libdrm-dev libxcvt libxcvt-dev libX11 libX11-dev libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev libxkbfile libxkbfile-dev libfontenc libfontenc-dev libXfont2 libXfont2-dev freetype freetype-dev zlib zlib-dev libffi libffi-dev openssl openssl-dev libxshmfence-static"
 
 build() {
+    # xserver Popen() hardcodes /bin/sh to run xkbcomp; smithay strips
+    # LD_PRELOAD from Xwayland so sys_resolver can't map it -> use real shell.
+    patch -p1 < ../0001-popen-use-syshub-shell.patch
+
     export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
     meson setup builddir \
         --prefix=/overlayer/syshub \
