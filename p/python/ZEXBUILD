@@ -1,7 +1,7 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=python
 pkgver=3.14.8
-pkgrel=1
+pkgrel=2
 subpackages="$pkgname-dev"
 source="https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz"
 sha256sums="c2215904f02b175596dc49351585104f4bc20341e1c47378b26a2c274360ce73  Python-$pkgver.tar.xz"
@@ -40,7 +40,7 @@ build() {
         --with-system-libmpdec=no \
         --with-openssl=/overlayer/syshub \
         --with-tzpath=/overlayer/syshub/share/zoneinfo \
-        --without-ensurepip \
+        --with-ensurepip=install \
         py_cv_module__curses_panel=n/a
     make -j"$(nproc)"
 }
@@ -54,8 +54,7 @@ package() {
 
     rm -rf "$p/lib/python3.14/test" \
         "$p/lib/python3.14/idlelib" \
-        "$p/lib/python3.14/turtledemo" \
-        "$p/lib/python3.14/ensurepip/_bundled"
+        "$p/lib/python3.14/turtledemo"
 
     sed -i \
         -e 's#PEM_HEADER = "-----BEGIN CERTIFICATE-----"#PEM_HEADER = "-" * 5 + "BEGIN CERTIFICATE" + "-" * 5#' \
@@ -79,6 +78,11 @@ package() {
         tr -d '\000' < "$f" | cmp -s - "$f" || continue
         sed -i -e 's#/usr/local#/overlayer/syshub#g' -e 's#/usr/#/overlayer/syshub/#g' "$f"
     done
+
+    # pip lives in the base; its packages install into the userland union (like flatpak)
+    printf '%s\n' '[install]' 'prefix = /overlayer/zexlib/union' > "$p/pip.conf"
+    printf '%s\n' "import site; site.addsitedir('/overlayer/zexlib/union/lib/python3.14/site-packages')" \
+        > "$p/lib/python3.14/site-packages/zainium-union.pth"
 
     mkdir -p "$STAGING_ROOT/_python-dev"
     mv "$p/include" "$STAGING_ROOT/_python-dev/include"
