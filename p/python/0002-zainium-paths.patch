@@ -1,14 +1,14 @@
 --- a/Lib/mimetypes.py
 +++ b/Lib/mimetypes.py
-@@ -41,6 +41,8 @@
- ]
- 
- knownfiles = [
-+    "/overlayer/syshub/etc/mime.types",
-+    "/overlayer/zexlib/union/etc/mime.types",
-     "/etc/mime.types",
-     "/etc/httpd/mime.types",                    # Mac OS X
-     "/etc/httpd/conf/mime.types",               # Apache
+@@ -49,6 +49,8 @@
+     knownfiles = []
+ else:
+     knownfiles = [
++        "/overlayer/syshub/etc/mime.types",
++        "/overlayer/zexlib/union/etc/mime.types",
+         "/etc/mime.types",
+         "/etc/httpd/mime.types",                    # Mac OS X
+         "/etc/httpd/conf/mime.types",               # Apache
 --- a/Lib/platform.py
 +++ b/Lib/platform.py
 @@ -1407,7 +1407,7 @@
