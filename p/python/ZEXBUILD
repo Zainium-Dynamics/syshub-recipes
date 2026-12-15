@@ -51,6 +51,7 @@ package() {
     local p="$PAYLOAD_DIR/overlayer/syshub"
     ln -sf python3 "$p/bin/python"
     ln -sf python3-config "$p/bin/python-config"
+    ln -sf pip3 "$p/bin/pip"
 
     rm -rf "$p/lib/python3.14/test" \
         "$p/lib/python3.14/idlelib" \
