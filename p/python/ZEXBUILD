@@ -1,10 +1,12 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=python
-pkgver=3.14.8
-pkgrel=2
+pkgver=3.14.11
+pkgrel=0
 subpackages="$pkgname-dev"
-source="https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz"
-sha256sums="c2215904f02b175596dc49351585104f4bc20341e1c47378b26a2c274360ce73  Python-$pkgver.tar.xz"
+source="https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz
+    https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl"
+sha256sums="700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335  Python-$pkgver.tar.xz
+    5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb  pip-26.3.1-py3-none-any.whl"
 # Zainium has no util-linux-dev (libuuid headers) yet; everything else builds against Zainium's own packages
 makedepends="linux-headers util-linux-dev"
 needs_toolchain="bzip2 bzip2-dev expat expat-dev libffi libffi-dev ncurses ncurses-dev readline readline-dev
@@ -16,6 +18,11 @@ build() {
     patch -p1 < "$RECIPE_DIR/0001-musl-find_library-zainium-paths.patch"
     # subprocess shell, PATH fallback, os-release, mime.types and the REPL's terminfo under /overlayer
     patch -p1 < "$RECIPE_DIR/0002-zainium-paths.patch"
+
+    # ship the latest pip: this release bundles 26.3 via ensurepip, swap in 26.3.1
+    rm -f Lib/ensurepip/_bundled/pip-*.whl
+    cp "$SRCDIR/pip-26.3.1-py3-none-any.whl" Lib/ensurepip/_bundled/
+    sed -i 's/^_PIP_VERSION = .*/_PIP_VERSION = "26.3.1"/' Lib/ensurepip/__init__.py
 
     # OpenSSL 4 dropped SSLv3_method and TLSv1_method, TLSv1_1_method, TLSv1_2_method without defining their OPENSSL_NO_* guards
     export CFLAGS_NODIST="${CFLAGS:-} -DTHREAD_STACK_SIZE=0x200000 -DOPENSSL_NO_SSL3 -DOPENSSL_NO_SSL3_METHOD -DOPENSSL_NO_TLS1_METHOD -DOPENSSL_NO_TLS1_1_METHOD -DOPENSSL_NO_TLS1_2_METHOD"
