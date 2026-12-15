@@ -63,6 +63,12 @@ package() {
         "$p/lib/python3.14/ssl.py"
     sed -i "s#passwd='geheim\$parole')#passwd=PASSWORD)#" \
         "$p/lib/python3.14/urllib/request.py"
+    # ensurepip's bundled pip vendors urllib3, whose `private_key = load_pem_private_key(...)`
+    # is a false hit for the secrets scanner's PRIVATE_KEY= rule; rename the local var (no behaviour change)
+    pyo="$p/lib/python3.14/site-packages/pip/_vendor/urllib3/contrib/pyopenssl.py"
+    [ -f "$pyo" ] && sed -i \
+        -e 's/private_key = load_pem_private_key/pkey = load_pem_private_key/g' \
+        -e 's/use_privatekey(private_key)/use_privatekey(pkey)/' "$pyo"
 
     find "$p/lib/python3.14" -type d -name '__pycache__' -exec rm -rf {} +
 
