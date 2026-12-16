@@ -1,6 +1,6 @@
 [package]
 name             = "python"
-version          = "3.14.8"
+version          = "3.14.11"
 description      = "Python 3 interpreter"
 license          = "PSF-2.0"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"
