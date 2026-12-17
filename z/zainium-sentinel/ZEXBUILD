@@ -1,0 +1,69 @@
+maintainer="Zainium Dynamics"
+pkgname=zainium-sentinel
+pkgver=0.1.0
+pkgrel=0
+_commit=03ca16fa0b3963a2361710814469655fd49972c1
+source="https://github.com/alizainx/zainium-sentinel/archive/$_commit.tar.gz"
+sha256sums="cd10ab320b5b0630e2e8e0bdf1b5daeab583a2353e49449272e6b4ae349d57a1  $_commit.tar.gz"
+makedepends=""
+needs_toolchain="musl gcc-musl binutils rustc cargo rust-src llvm llvm-dev zlib zlib-dev zstd zstd-dev libxml2 libxml2-dev libffi libffi-dev ncurses ncurses-dev xz xz-dev"
+
+build() {
+    cd "$SRCDIR/zainium-sentinel-$_commit"
+    local sysroot=/overlayer/syshub
+    local triple=x86_64-zainium-linux-musl
+    local gccver gcc_prefix
+    gccver="$(ls "$sysroot/lib/gcc/$triple" | head -1)"
+    gcc_prefix="$sysroot/lib/gcc/$triple/$gccver/"
+
+    for pair in "libstdc++.so.6:libstdc++.so.6.0.*" "libstdc++.so:libstdc++.so.6.0.*" "libatomic.so.1:libatomic.so.1.*"; do
+        link="${pair%%:*}"
+        [ -e "$sysroot/lib/$link" ] && continue
+        real="$(ls "$sysroot"/lib/${pair#*:} 2>/dev/null | head -1)"
+        [ -n "$real" ] && ln -s "$(basename "$real")" "$sysroot/lib/$link"
+    done
+
+    export PATH="$sysroot/bin:$PATH"
+    export RUSTC="$sysroot/bin/rustc"
+    export LLVM_SYS_221_PREFIX="$sysroot"
+    export PKG_CONFIG_ALLOW_CROSS=1
+    export PKG_CONFIG_PATH="$sysroot/lib/pkgconfig:$sysroot/share/pkgconfig"
+
+    # cargo only builds the standard musl triple; link it with our gcc, keep the
+    # loader/rpath the CI already set for this target.
+    export CC_x86_64_unknown_linux_musl="$sysroot/bin/$triple-gcc"
+    export AR_x86_64_unknown_linux_musl="$sysroot/bin/$triple-ar"
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER="$sysroot/bin/$triple-gcc"
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_AR="$sysroot/bin/$triple-ar"
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="${CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS:-} -C target-feature=-crt-static -C link-arg=-B$gcc_prefix -C link-arg=-L$sysroot/lib"
+
+    # bpf-linker for the system LLVM 22, same as `just setup-zainium`
+    cargo install bpf-linker --no-default-features --features llvm-22 \
+        --target x86_64-unknown-linux-musl --root "$SRCDIR/.tools"
+    export PATH="$SRCDIR/.tools/bin:$PATH"
+
+    # the eBPF probe: stable rustc builds core for the BPF target from rust-src;
+    # the bpfel target picks up bpf-linker from PATH.
+    RUSTC_BOOTSTRAP=1 cargo build --package sentinel-ebpf \
+        --target bpfel-unknown-none -Z build-std=core --release
+
+    # the CLI, with watch
+    cargo build --release --locked --features zsentinel/watch \
+        --target x86_64-unknown-linux-musl
+}
+
+package() {
+    cd "$SRCDIR/zainium-sentinel-$_commit"
+    mkdir -p "$PAYLOAD_DIR/bin" "$PAYLOAD_DIR/etc/zsentinel/policies"
+    cp target/x86_64-unknown-linux-musl/release/zsentinel "$PAYLOAD_DIR/bin/zsentinel"
+    strip "$PAYLOAD_DIR/bin/zsentinel" 2>/dev/null || true
+    chmod 755 "$PAYLOAD_DIR/bin/zsentinel"
+    cp policies/*.toml "$PAYLOAD_DIR/etc/zsentinel/policies/"
+
+    # layout policy: no /usr in payload text (binaries carry NULs and are skipped)
+    find "$PAYLOAD_DIR" -type f | while read -r f; do
+        grep -q '/usr' "$f" || continue
+        tr -d '\000' < "$f" | cmp -s - "$f" || continue
+        sed -i -e 's#/usr/local#/overlayer/syshub#g' -e 's#/usr/#/overlayer/syshub/#g' "$f"
+    done
+}
