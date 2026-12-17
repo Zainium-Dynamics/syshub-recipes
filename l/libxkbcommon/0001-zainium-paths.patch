@@ -1,0 +1,237 @@
+--- a/bench/atom.c
++++ b/bench/atom.c
+@@ -31,9 +31,9 @@
+     char *elapsed;
+ 
+     darray_init(words);
+-    file = fopen("/usr/share/dict/words", "rb");
++    file = fopen("/overlayer/syshub/share/dict/words", "rb");
+     if (file == NULL) {
+-        perror("/usr/share/dict/words");
++        perror("/overlayer/syshub/share/dict/words");
+         return -1;
+     }
+     while (fgets(wordbuf, sizeof(wordbuf), file)) {
+--- a/fuzz/fuzz.sh
++++ b/fuzz/fuzz.sh
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ set -e
+ 
+ case "$1" in
+--- a/include/xkbcommon/xkbcommon-compose.h
++++ b/include/xkbcommon/xkbcommon-compose.h
+@@ -193,7 +193,7 @@
+  *    this path.
+  * 3. `HOME` - see Compose(5).
+  * 4. `XLOCALEDIR` - if set, used as the base directory for the system’s
+- *    X locale files, e.g. `/usr/share/X11/locale`, instead of the
++ *    X locale files, e.g. `/overlayer/syshub/share/X11/locale`, instead of the
+  *    preconfigured directory.
+  *
+  * Since 1.12, system locales not registered in `$XLOCALEDIR` will fallback
+--- a/include/xkbcommon/xkbcommon.h
++++ b/include/xkbcommon/xkbcommon.h
+@@ -899,7 +899,7 @@
+  * <dd>
+  * - The `XKB_CONFIG_EXTRA_PATH` environment variable, if defined, otherwise the
+  *   system configuration directory, defined at library configuration time
+- *   (usually `/etc/xkb`).
++ *   (usually `/overlayer/syshub/etc/xkb`).
+  *
+  *   One can adapt the @ref custom-configuration "" instructions by replacing
+  *   `$XDG_CONFIG_HOME` with the system configuration directory in the
+@@ -910,18 +910,18 @@
+  *   environment variables `XKB_CONFIG_VERSIONED_EXTENSIONS_PATH` and
+  *   `XKB_CONFIG_UNVERSIONED_EXTENSIONS_PATH` and default to the system XKB
+  *   root extensions directories, defined at library configuration time (usually
+- *   `/usr/share/xkeyboard-config-<VERSION>.d` and
++ *   `/overlayer/syshub/share/xkeyboard-config-<VERSION>.d` and
+- *   `/usr/share/xkeyboard-config.d`).
++ *   `/overlayer/syshub/share/xkeyboard-config.d`).
+  *
+  *   See @ref packaging-keyboard-layouts "" for further information.
+  * - The `XKB_CONFIG_ROOT` environment variable, if defined, otherwise
+  *   the system XKB root, defined at library configuration time
+- *   (usually `/usr/share/xkeyboard-config-<VERSION>` or `/usr/share/X11/xkb`).
++ *   (usually `/overlayer/syshub/share/xkeyboard-config-<VERSION>` or `/overlayer/syshub/share/X11/xkb`).
+  *
+  *   @warning Do not modify the system XKB root files, because they will be
+  *   overwritten by any update of the `xkeyboard-config`/`xkb-data` package.
+  * - Since 1.12.2: if the previous path failed, it fallbacks to the *legacy X11
+- *   path* defined at compilation time (usually `/usr/share/X11/xkb`). This
++ *   path* defined at compilation time (usually `/overlayer/syshub/share/X11/xkb`). This
+  *   fallback is skipped is `XKB_CONFIG_ROOT` is explicitly set to an empty
+  *   string.
+  * </dd>
+--- a/include/xkbcommon/xkbregistry.h
++++ b/include/xkbcommon/xkbregistry.h
+@@ -313,7 +313,7 @@
+  * ```c
+  * ctx = rxkb_context_new(RXKB_CONTEXT_NO_DEFAULT_INCLUDES);
+  * rxkb_context_include_path_append(ctx, `/home/user/.config/xkb`);
+- * rxkb_context_include_path_append(ctx, `/usr/share/X11/xkb`);
++ * rxkb_context_include_path_append(ctx, `/overlayer/syshub/share/X11/xkb`);
+  * rxkb_context_parse(ctx, `evdev`);
+  * ```
+  *
+@@ -321,7 +321,7 @@
+  * RXKB_CONTEXT_NO_DEFAULT_INCLUDES is provided.
+  *
+  * Loading of the files is in **reverse order**, i.e. the last path appended is
+- * loaded first - in this case the ``/usr/share/X11/xkb`` path.
++ * loaded first - in this case the ``/overlayer/syshub/share/X11/xkb`` path.
+  * Any models, layouts, variants and options defined in the `evdev` ruleset
+  * are loaded into the context. Then, any RMLVO found in the `evdev` ruleset of
+  * the user’s path (``/home/user/.config/xkb`` in this example) are **appended**
+--- a/scripts/doxygen-wrapper
++++ b/scripts/doxygen-wrapper
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # Run doxygen such that the working directory is the source root.
+ # This is needed for various reasons (e.g. relative references in md files).
+ # Do not use directly.
+--- a/scripts/ensure-stable-doc-urls.py
++++ b/scripts/ensure-stable-doc-urls.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ # Doc URLs may change with time because they depend on Doxygen machinery.
+ # This is unfortunate because it is good practice to keep valid URLs.
+--- a/scripts/map-to-def
++++ b/scripts/map-to-def
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/overlayer/syshub/bin/env python
+ 
+ """A script to generate MSVC Module-Definition files from version-script
+ files (which are maintained manually)."""
+--- a/scripts/ucd.py
++++ b/scripts/ucd.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ # # Copyright © 2025 Pierre Le Marre <dev@wismill.eu>
+ # SPDX-License-Identifier: MIT
+--- a/scripts/update-keysyms
++++ b/scripts/update-keysyms
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # Run this to regenerate xkbcommon-keysyms.h from the X11 headers
+ # defining the keysyms, update the name <-> keysym mapping and various
+ # derived headers.
+--- a/scripts/update-keysyms-case-mappings.py
++++ b/scripts/update-keysyms-case-mappings.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ # This script creates the keysym case mappings in `src/keysym-case-mappings.c`.
+ #
+--- a/scripts/update-keysyms-definitions.py
++++ b/scripts/update-keysyms-definitions.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ """
+ Convert X11 keysyms headers into our keysyms header.
+@@ -109,7 +109,7 @@
+     return f"{alias}{comment}{spaces}"
+ 
+ 
+-prefix = Path(os.environ.get("X11_HEADERS_PREFIX", "/usr"))
++prefix = Path(os.environ.get("X11_HEADERS_PREFIX", "/overlayer/syshub"))
+ HEADERS = (
+     prefix / "include/X11/keysymdef.h",
+     prefix / "include/X11/XF86keysym.h",
+--- a/scripts/update-keysyms-derived-headers.py
++++ b/scripts/update-keysyms-derived-headers.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ """
+ Generate headers related to keysyms bounds
+--- a/scripts/update-keysyms-names-handling.py
++++ b/scripts/update-keysyms-names-handling.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ """
+ Generate C file to handle keysym names
+--- a/scripts/update-keywords
++++ b/scripts/update-keywords
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # Run this if you add/remove a new keyword to the xkbcomp scanner,
+ # or just want to regenerate the gperf file.
+ gperf src/xkbcomp/keywords.gperf > src/xkbcomp/keywords.c
+--- a/scripts/update-merge-modes-tests.py
++++ b/scripts/update-merge-modes-tests.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ # Copyright © 2025 Pierre Le Marre <dev@wismill.eu>
+ # SPDX-License-Identifier: MIT
+--- a/scripts/update-message-registry.py
++++ b/scripts/update-message-registry.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ from __future__ import annotations
+ 
+--- a/src/compose/parser.c
++++ b/src/compose/parser.c
+@@ -56,9 +56,9 @@
+  *     %% - '%'.
+  *     %H - The user's home directory (the $HOME environment variable).
+  *     %L - The name of the locale specific Compose file (e.g.,
+- *          "/usr/share/X11/locale/<localename>/Compose").
++ *          "/overlayer/syshub/share/X11/locale/<localename>/Compose").
+  *     %S - The name of the system directory for Compose files (e.g.,
+- *          "/usr/share/X11/locale").
++ *          "/overlayer/syshub/share/X11/locale").
+  */
+ 
+ enum rules_token {
+--- a/src/x11/keymap.c
++++ b/src/x11/keymap.c
+@@ -19,9 +19,9 @@
+  * The XCB xkb XML protocol file:
+  *      /user/share/xcb/xkb.xml
+  * The XCB xkb header file:
+- *      /usr/include/xcb/xkb.h
++ *      /overlayer/syshub/include/xcb/xkb.h
+  * The old kbproto header files:
+- *      /usr/include/X11/extensions/XKB{,proto,str}.h
++ *      /overlayer/syshub/include/X11/extensions/XKB{,proto,str}.h
+  * Xlib XKB source code:
+  *      <libX11>/src/xkb/XKBGetMap.c (and friends)
+  * X server XKB protocol handling:
+@@ -30,7 +30,7 @@
+  *      XkbGetMap(3), XkbGetCompatMap(3), etc.
+  */
+ 
+-/* Constants from /usr/include/X11/extensions/XKB.h */
++/* Constants from /overlayer/syshub/include/X11/extensions/XKB.h */
+ /* XkbNumModifiers. */
+ #define NUM_REAL_MODS 8u
+ /* XkbNumVirtualMods. */
+--- a/tools/introspection-query.py.in
++++ b/tools/introspection-query.py.in
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ # Copyright © 2025 Pierre Le Marre <dev@wismill.eu>
+ # SPDX-License-Identifier: MIT

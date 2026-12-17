@@ -1,29 +1,27 @@
-maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=libxkbcommon
 pkgver=1.13.2
-pkgrel=0
+pkgrel=1
 subpackages="libxkbcommon-dev"
-source="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-$pkgver.tar.gz"
+source="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-$pkgver.tar.gz
+0001-zainium-paths.patch"
 sha256sums="acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528  xkbcommon-$pkgver.tar.gz"
-makedepends="meson ninja bison wayland-dev wayland-protocols"
+makedepends="meson samurai bison"
+needs_toolchain="gcc-musl pkgconf wayland wayland-dev wayland-protocols libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev xorgproto xcb-proto libpthread-stubs libxml2 libxml2-dev zlib zlib-dev libffi libffi-dev"
 
-# x11/xkbcommon-x11 disabled -- no libxcb package yet and Zainium is
-# wayland-first (same call as pango's xft). docs disabled -- doxygen/
-# graphviz aren't build deps we carry. xkb-config-* paths set explicitly
-# -- xkeyboard-config isn't published yet, so meson's own dependency()
-# lookup for it comes back empty and leaves the versioned/unversioned
-# path options unset, which meson.build only #defines when non-empty;
-# tools/info.c references both macros unconditionally, so an unset
-# path is a hard compile error, not just a runtime no-data situation.
-# Pointing them at where a future xkeyboard-config package will land
-# keeps the macros defined either way.
 build() {
     cd libxkbcommon-xkbcommon-$pkgver
+    patch -p1 < "$SRCDIR/0001-zainium-paths.patch"
+    export PKG_CONFIG="/overlayer/syshub/bin/pkgconf"
+    export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    export CFLAGS="-I/overlayer/syshub/include${CFLAGS:+ $CFLAGS}"
+    export CPPFLAGS="-I/overlayer/syshub/include${CPPFLAGS:+ $CPPFLAGS}"
+    export LDFLAGS="-L/overlayer/syshub/lib${LDFLAGS:+ $LDFLAGS}"
     meson setup builddir \
         --prefix=/overlayer/syshub \
         --libdir=/overlayer/syshub/lib \
         -Denable-wayland=true \
-        -Denable-x11=false \
+        -Denable-x11=true \
         -Denable-docs=false \
         -Denable-xkbregistry=true \
         -Denable-tools=true \
