@@ -6,10 +6,12 @@ subpackages="libxkbcommon-dev"
 source="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-$pkgver.tar.gz"
 sha256sums="acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528  xkbcommon-$pkgver.tar.gz"
 makedepends="meson samurai bison"
-needs_toolchain="gcc-musl wayland wayland-dev wayland-protocols libxcb libxcb-dev"
+needs_toolchain="gcc-musl pkgconf wayland wayland-dev wayland-protocols libxcb libxcb-dev"
 
 build() {
     cd libxkbcommon-xkbcommon-$pkgver
+    export PKG_CONFIG="/overlayer/syshub/bin/pkgconf"
+    export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
     meson setup builddir \
         --prefix=/overlayer/syshub \
         --libdir=/overlayer/syshub/lib \
