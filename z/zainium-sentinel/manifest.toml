@@ -1,0 +1,29 @@
+[package]
+name             = "zainium-sentinel"
+version          = "0.1.0"
+description      = "Run AI coding agents and other untrusted programs with only the folders and ports you allow (Landlock, seccomp, eBPF)"
+license          = "Apache-2.0 OR MIT"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/alizainx/zainium-sentinel"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+depends          = ["musl"]
+provides         = ["zsentinel", "zainium-sentinel"]
+tags             = ["base", "security", "sandbox"]
+
+[install]
+bin     = "/overlayer/syshub/bin"
+etc     = "/overlayer/syshub/etc"
+_syshub = true
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
