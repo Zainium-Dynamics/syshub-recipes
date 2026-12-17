@@ -1,19 +1,13 @@
-maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=libxkbcommon
 pkgver=1.13.2
-pkgrel=0
+pkgrel=1
 subpackages="libxkbcommon-dev"
 source="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-$pkgver.tar.gz"
 sha256sums="acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528  xkbcommon-$pkgver.tar.gz"
-makedepends="meson ninja bison wayland-dev wayland-protocols"
-needs_toolchain="libxcb libxcb-dev"
+makedepends="meson samurai bison"
+needs_toolchain="gcc-musl wayland wayland-dev wayland-protocols libxcb libxcb-dev"
 
-# x11/xkbcommon-x11 enabled now that libxcb is packaged -- Qt's xcb
-# platform plugin links xkbcommon-x11. xkb-config-* paths set explicitly
-# -- xkeyboard-config isn't published yet, so meson's own dependency()
-# lookup for it comes back empty and leaves the path options unset,
-# which tools/info.c references unconditionally (a hard compile error);
-# pointing them at the future package location keeps the macros defined.
 build() {
     cd libxkbcommon-xkbcommon-$pkgver
     meson setup builddir \
