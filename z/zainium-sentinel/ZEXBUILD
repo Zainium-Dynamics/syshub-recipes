@@ -6,7 +6,7 @@ _commit=03ca16fa0b3963a2361710814469655fd49972c1
 source="https://github.com/alizainx/zainium-sentinel/archive/$_commit.tar.gz"
 sha256sums="cd10ab320b5b0630e2e8e0bdf1b5daeab583a2353e49449272e6b4ae349d57a1  $_commit.tar.gz"
 makedepends=""
-needs_toolchain="musl gcc-musl binutils rustc cargo rust-src llvm llvm-dev zlib zlib-dev zstd zstd-dev libxml2 libxml2-dev libffi libffi-dev ncurses ncurses-dev xz xz-dev"
+needs_toolchain="musl gcc-musl binutils rustc cargo rust-src make cmake pkgconf linux-headers llvm llvm-dev openssl openssl-dev curl curl-dev nghttp2 nghttp2-dev zlib zlib-dev zstd zstd-dev libxml2 libxml2-dev libffi libffi-dev ncurses ncurses-dev xz xz-dev"
 
 build() {
     cd "$SRCDIR/zainium-sentinel-$_commit"
