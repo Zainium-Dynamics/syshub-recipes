@@ -12,6 +12,9 @@ build() {
     cd libxkbcommon-xkbcommon-$pkgver
     export PKG_CONFIG="/overlayer/syshub/bin/pkgconf"
     export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    export CFLAGS="-I/overlayer/syshub/include${CFLAGS:+ $CFLAGS}"
+    export CPPFLAGS="-I/overlayer/syshub/include${CPPFLAGS:+ $CPPFLAGS}"
+    export LDFLAGS="-L/overlayer/syshub/lib${LDFLAGS:+ $LDFLAGS}"
     meson setup builddir \
         --prefix=/overlayer/syshub \
         --libdir=/overlayer/syshub/lib \
