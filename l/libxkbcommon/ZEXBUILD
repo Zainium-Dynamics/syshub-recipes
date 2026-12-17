@@ -6,7 +6,7 @@ subpackages="libxkbcommon-dev"
 source="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-$pkgver.tar.gz"
 sha256sums="acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528  xkbcommon-$pkgver.tar.gz"
 makedepends="meson samurai bison"
-needs_toolchain="gcc-musl pkgconf wayland wayland-dev wayland-protocols libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev xorgproto xcb-proto libpthread-stubs libxml2 libxml2-dev zlib zlib-dev"
+needs_toolchain="gcc-musl pkgconf wayland wayland-dev wayland-protocols libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev xorgproto xcb-proto libpthread-stubs libxml2 libxml2-dev zlib zlib-dev libffi libffi-dev"
 
 build() {
     cd libxkbcommon-xkbcommon-$pkgver
