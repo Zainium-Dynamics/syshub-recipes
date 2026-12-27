@@ -1,7 +1,7 @@
 maintainer="Zainium Dynamics"
 pkgname=llvm
 pkgver=22.1.8
-pkgrel=3
+pkgrel=4
 subpackages="llvm-dev clang"
 source="https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-$pkgver.tar.gz"
 sha256sums="ad18b70e287954c3d62bc7e0b86e7b7af2adf87bcfce21c15fe717f101d7aace  llvmorg-$pkgver.tar.gz"
@@ -137,5 +137,8 @@ dev() {
     mkdir -p "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/lib/cmake"
     cp -a "$inst"/include/. "$PAYLOAD_DIR/include/"
     cp -a "$inst"/lib/cmake/. "$PAYLOAD_DIR/lib/cmake/" 2>/dev/null || true
+    # LLVMExports/ClangTargets reference the per-component static archives;
+    # ship them so find_package(LLVM|Clang CONFIG) resolves (shiboken6 needs it)
+    for a in "$inst"/lib/*.a; do [ -e "$a" ] && cp -a "$a" "$PAYLOAD_DIR/lib/"; done
     strip_usr "$PAYLOAD_DIR"
 }
