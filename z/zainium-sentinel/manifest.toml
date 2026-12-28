@@ -1,10 +1,10 @@
 [package]
 name             = "zainium-sentinel"
-version          = "0.1.0"
+version          = "0.2.0"
 description      = "Run AI coding agents and other untrusted programs with only the folders and ports you allow (Landlock, seccomp, eBPF)"
 license          = "Apache-2.0 OR MIT"
 maintainer       = "Zainium Dynamics"
-homepage         = "https://github.com/alizainx/zainium-sentinel"
+homepage         = "https://github.com/Zainium-Dynamics/zainium-sentinel"
 build_type       = "dynamic"
 libc_target      = "musl"
 
