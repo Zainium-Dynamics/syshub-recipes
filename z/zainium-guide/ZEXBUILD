@@ -1,9 +1,9 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=zainium-guide
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=0
 source="https://github.com/Zainium-Dynamics/zainium-guide/archive/refs/tags/v$pkgver.tar.gz"
-sha256sums="094d4c3a43bb710f741af7c87deaf42066fc535ce0cb42faee5a0da06f484c98  v$pkgver.tar.gz"
+sha256sums="c6e12a64ac7aed4693f1663f05b4c2992c6aae97b93a39e2f3ef6f1217130c7d  v$pkgver.tar.gz"
 makedepends="go pkgconf mesa-dev wayland-dev libxkbcommon-dev vulkan-headers"
 
 # The Zainium Guide: a small book on using Zainium OS (Go, Gio, Wayland). Dynamic against
