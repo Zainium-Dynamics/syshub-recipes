@@ -1,34 +1,23 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=elevate
-pkgver=1.0.1
-pkgrel=2
-_nightly=nightly-2026-05-24
-_commit=695b22cfdd0019f30211b8bd30428eccdca8bf5f
-source="https://github.com/Zainium-Dynamics/elevate/archive/$_commit.tar.gz
-x86_64-zainium-linux-musl.json"
-sha256sums="28f2d414dbc0893f418a829b52979e9fd5e2ed64ec92074a604fa8c87099bb98  $_commit.tar.gz"
+pkgver=1.1.0
+pkgrel=0
+source="https://github.com/Zainium-Dynamics/elevate/archive/refs/tags/v$pkgver.tar.gz"
+sha256sums="2a2a61ab9d99d73fdf6062706b04858589b92c57cfc6340f88efad2021426a22  v$pkgver.tar.gz"
 makedepends="rustup"
-needs_toolchain="musl"
+needs_toolchain="musl gcc-musl"
 
 build() {
-    local target="$SRCDIR/x86_64-zainium-linux-musl.json"
-    cd "elevate-$_commit"
-
-    export LD_LIBRARY_PATH=/usr/lib:/lib
-    rustup-init -y -q --default-toolchain none --profile minimal
+    export PATH="/overlayer/syshub/bin:$PATH"
+    rustup-init -y -q --profile minimal --default-toolchain stable --target x86_64-unknown-linux-musl
     export PATH="$HOME/.cargo/bin:$PATH"
-    rustup toolchain install "$_nightly" --profile minimal --component rust-src
 
-    RUSTFLAGS="-C target-feature=-crt-static -C link-arg=-Wl,-dynamic-linker=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 -C link-arg=-Wl,-rpath=/overlayer/syshub/lib" \
-        cargo "+$_nightly" build --release \
-        -Z json-target-spec \
-        --target "$target" \
-        -Z build-std=core,alloc,std,panic_abort \
-        --config 'target.x86_64-zainium-linux-musl.linker="cc"'
+    RUSTFLAGS="-C target-feature=-crt-static -C linker=x86_64-zainium-linux-musl-gcc -L/overlayer/syshub/lib -C link-arg=-Wl,-dynamic-linker=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 -C link-arg=-Wl,-rpath=/overlayer/syshub/lib" \
+        cargo build --release --target x86_64-unknown-linux-musl
 }
 
 package() {
-    local out="target/x86_64-zainium-linux-musl/release"
+    local out="target/x86_64-unknown-linux-musl/release"
     mkdir -p "$PAYLOAD_DIR/bin" "$PAYLOAD_DIR/sbin" "$PAYLOAD_DIR/etc/elevators" "$PAYLOAD_DIR/etc/pam.d"
 
     cp "$out/elevate" "$out/elev" "$out/vielev" "$PAYLOAD_DIR/bin/"
