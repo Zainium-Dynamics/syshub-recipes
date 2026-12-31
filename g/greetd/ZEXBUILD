@@ -1,15 +1,13 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=greetd
 pkgver=0.10.4
-pkgrel=0
-_commit=63ecfb3e0f9684800e440925e10370f4e690b807
-source="https://github.com/Zainium-Dynamics/greetd/archive/$_commit.tar.gz"
-sha256sums=""
+pkgrel=1
+source="https://github.com/Zainium-Dynamics/greetd/archive/refs/tags/v$pkgver.tar.gz"
+sha256sums="af64eeb549b08bbfbc978c923a8672371efc38753e5a33ea70cd03561abed62e  v$pkgver.tar.gz"
 makedepends="cargo"
 
 # Zainium's greetd fork: elevate-pam is compiled in (no libpam.so.0 needed)
 build() {
-    cd "greetd-$_commit"
     # RUSTFLAGS below applies to every rustc invocation, including cargo's
     # own build-script helper binaries that run right here on the CI host
     # -- they inherit the /overlayer/syshub/lib RPATH too and need a real
