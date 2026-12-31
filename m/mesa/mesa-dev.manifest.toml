@@ -1,6 +1,6 @@
 [package]
 name             = "mesa-dev"
-version          = "26.2.1"
+version          = "26.3.3"
 description      = "mesa headers, pkgconfig"
 license          = "MIT"
 maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"

@@ -1,18 +1,20 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=mesa
-pkgver=26.2.1
-pkgrel=3
+pkgver=26.3.3
+pkgrel=0
 subpackages="mesa-dev"
 source="https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-$pkgver/mesa-mesa-$pkgver.tar.gz"
-sha256sums="47d057dd1a6f226f8c48612e371c69c3c17ea1f3a97a7d674f786e0c84c8bb5a  mesa-mesa-$pkgver.tar.gz"
-makedepends="meson samurai glslang py3-mako py3-packaging py3-yaml llvm22-dev llvm22-static spirv-llvm-translator-dev spirv-tools-dev clang22-dev clang22-static libdrm-dev wayland-dev wayland-protocols zlib-dev zstd-dev elfutils-dev python3 rust cargo bison flex"
-needs_toolchain="libglvnd libglvnd-dev libdrm libdrm-dev wayland wayland-dev wayland-protocols zlib zlib-dev zstd zstd-dev elfutils elfutils-dev"
+sha256sums="d3d4e83299296891fdbbe52481c69948a44d0b6d6b150abaa5fb9998968449b6  mesa-mesa-$pkgver.tar.gz"
+makedepends="samurai glslang py3-mako py3-packaging py3-yaml bison flex"
+needs_toolchain="gcc-musl libglvnd libglvnd-dev libdrm libdrm-dev libpciaccess libpciaccess-dev wayland wayland-dev wayland-protocols libffi libffi-dev zlib zlib-dev zstd zstd-dev elfutils elfutils-dev libxml2 llvm llvm-dev llvm-static clang clang-static spirv-llvm-translator-dev spirv-tools-dev python rustc cargo meson"
 
 # x86_64-relevant drivers only. With glvnd, libglvnd owns libEGL, libGLESv2 and
 # libOpenGL, and Mesa adds libEGL_mesa and its vendor file in share/glvnd.
 build() {
     cd mesa-mesa-$pkgver
     export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig"
+    export PATH="$PATH:/overlayer/syshub/bin"
+    export LIBCLANG_PATH=/overlayer/syshub/lib
     meson setup builddir \
         --prefix=/overlayer/syshub \
         --libdir=/overlayer/syshub/lib \
