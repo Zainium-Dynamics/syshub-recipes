@@ -12,7 +12,7 @@ blake3           = ""
 ed25519_sig      = ""
 ed25519_pubkey   = ""
 
-depends          = ["llvm"]
+depends          = ["llvm", "llvm-static", "clang-static"]
 provides         = ["llvm-dev"]
 tags             = ["base", "toolchain", "dev"]
 

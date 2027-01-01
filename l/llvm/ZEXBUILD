@@ -1,8 +1,8 @@
 maintainer="Zainium Dynamics"
 pkgname=llvm
 pkgver=22.1.8
-pkgrel=4
-subpackages="llvm-dev clang"
+pkgrel=5
+subpackages="llvm-dev clang llvm-static clang-static"
 source="https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-$pkgver.tar.gz"
 sha256sums="ad18b70e287954c3d62bc7e0b86e7b7af2adf87bcfce21c15fe717f101d7aace  llvmorg-$pkgver.tar.gz"
 makedepends="libffi-dev zlib-dev zstd-dev binutils-dev curl-dev cmake python3 samurai"
@@ -137,8 +137,22 @@ dev() {
     mkdir -p "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/lib/cmake"
     cp -a "$inst"/include/. "$PAYLOAD_DIR/include/"
     cp -a "$inst"/lib/cmake/. "$PAYLOAD_DIR/lib/cmake/" 2>/dev/null || true
-    # LLVMExports/ClangTargets reference the per-component static archives;
-    # ship them so find_package(LLVM|Clang CONFIG) resolves (shiboken6 needs it)
-    for a in "$inst"/lib/*.a; do [ -e "$a" ] && cp -a "$a" "$PAYLOAD_DIR/lib/"; done
+    strip_usr "$PAYLOAD_DIR"
+}
+
+# userland: LLVM's per-component static archives (libLLVM*.a); LLVMExports.cmake in
+# llvm-dev references these, so llvm-dev depends on this package
+static() {
+    local inst="$SRCDIR/llvm-project-llvmorg-$pkgver/_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    for a in "$inst"/lib/libLLVM*.a; do [ -e "$a" ] && cp -a "$a" "$PAYLOAD_DIR/lib/"; done
+    strip_usr "$PAYLOAD_DIR"
+}
+
+# userland: clang's static archives (libclang*.a); ClangTargets.cmake references these
+clang-static() {
+    local inst="$SRCDIR/llvm-project-llvmorg-$pkgver/_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    for a in "$inst"/lib/libclang*.a; do [ -e "$a" ] && cp -a "$a" "$PAYLOAD_DIR/lib/"; done
     strip_usr "$PAYLOAD_DIR"
 }
