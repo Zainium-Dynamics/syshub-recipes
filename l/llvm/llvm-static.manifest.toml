@@ -1,0 +1,28 @@
+[package]
+name             = "llvm-static"
+version          = "22.1.8"
+description      = "LLVM per-component static archives (libLLVM*.a)"
+license          = "Apache-2.0"
+maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"
+homepage         = "https://llvm.org/"
+build_type       = "static"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+depends          = ["llvm"]
+provides         = ["llvm-static"]
+tags             = ["toolchain", "compiler", "static"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

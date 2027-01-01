@@ -1,0 +1,28 @@
+[package]
+name             = "clang-static"
+version          = "22.1.8"
+description      = "clang static archives (libclang*.a)"
+license          = "Apache-2.0"
+maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"
+homepage         = "https://llvm.org/"
+build_type       = "static"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+depends          = ["clang", "llvm-static"]
+provides         = ["clang-static"]
+tags             = ["toolchain", "compiler", "static"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
