@@ -7,7 +7,7 @@ index b8a30bd..dd43c16 100644
  tracing-journald = { workspace = true, optional = true }
  tracing-subscriber = { workspace = true, features = ["env-filter"] }
 -pam-client = "0.5.0"
-+elevate-pam = { git = "https://github.com/Zainium-Dynamics/elevate-pam.git", rev = "9d99ab2fcf47925644290e0e4326befd94e29408", default-features = false, features = ["std", "builtin_modules", "legacy_pamd", "dynload", "fail_delay", "syslog", "elevate_crypto"] }
++elevate-pam = { git = "https://github.com/Zainium-Dynamics/elevate-pam.git", tag = "v1.1.0", default-features = false, features = ["std", "builtin_modules", "legacy_pamd", "dynload", "fail_delay", "syslog", "elevate_crypto"] }
  pwd.workspace = true
  ron.workspace = true
  shlex = "2.0"
