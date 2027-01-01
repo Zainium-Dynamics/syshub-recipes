@@ -1,34 +1,23 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=elevate-umbra
-pkgver=1.0.1
+pkgver=1.1.0
 pkgrel=0
-_nightly=nightly-2026-05-24
-_commit=8392433b955f51e9df2f143ea05a49103ac2d9cd
-source="https://github.com/Zainium-Dynamics/elevate-umbra/archive/$_commit.tar.gz
-x86_64-zainium-linux-musl.json"
-sha256sums="e52f549c18baaa8172cc3faed0ee0187f461b8640c5f48f1e7b3f9ddccee0261  $_commit.tar.gz"
+source="https://github.com/Zainium-Dynamics/elevate-umbra/archive/refs/tags/v$pkgver.tar.gz"
+sha256sums="651aac86abe4c37cd791443d1de1a691d4e44cae2e27112a519bf9e12091b7cc  v$pkgver.tar.gz"
 makedepends="rustup"
-needs_toolchain="musl"
+needs_toolchain="musl gcc-musl"
 
 build() {
-    local target="$SRCDIR/x86_64-zainium-linux-musl.json"
-    cd "elevate-umbra-$_commit"
-
-    export LD_LIBRARY_PATH=/usr/lib:/lib
-    rustup-init -y -q --default-toolchain none --profile minimal
+    export PATH="/overlayer/syshub/bin:$PATH"
+    rustup-init -y -q --profile minimal --default-toolchain stable --target x86_64-unknown-linux-musl
     export PATH="$HOME/.cargo/bin:$PATH"
-    rustup toolchain install "$_nightly" --profile minimal --component rust-src
 
-    RUSTFLAGS="-C target-feature=-crt-static -C link-arg=-Wl,-dynamic-linker=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 -C link-arg=-Wl,-rpath=/overlayer/syshub/lib" \
-        cargo "+$_nightly" build --release --locked \
-        -Z json-target-spec \
-        --target "$target" \
-        -Z build-std=core,alloc,std,panic_abort \
-        --config 'target.x86_64-zainium-linux-musl.linker="cc"'
+    RUSTFLAGS="-C target-feature=-crt-static -C linker=x86_64-zainium-linux-musl-gcc -L/overlayer/syshub/lib -C link-arg=-Wl,-dynamic-linker=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 -C link-arg=-Wl,-rpath=/overlayer/syshub/lib" \
+        cargo build --release --locked --target x86_64-unknown-linux-musl
 }
 
 package() {
-    local out="target/x86_64-zainium-linux-musl/release"
+    local out="target/x86_64-unknown-linux-musl/release"
     mkdir -p "$PAYLOAD_DIR/bin"
 
     for b in useradd userdel usermod newusers \
