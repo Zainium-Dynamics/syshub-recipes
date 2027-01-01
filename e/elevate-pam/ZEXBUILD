@@ -1,36 +1,26 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=elevate-pam
-pkgver=1.0.1
-pkgrel=7
-_nightly=nightly-2026-05-24
-_commit=9d99ab2fcf47925644290e0e4326befd94e29408
-source="https://github.com/Zainium-Dynamics/elevate-pam/archive/$_commit.tar.gz
-x86_64-zainium-linux-musl.json"
-sha256sums="fcdf55477b1fafdc8212bd80d858bbeb1eafdd3b3049d38e8ee7750c64895e07  $_commit.tar.gz"
+pkgver=1.1.0
+pkgrel=0
+source="https://github.com/Zainium-Dynamics/elevate-pam/archive/refs/tags/v$pkgver.tar.gz"
+sha256sums="7fe3996f46d311d2b877641ea295e49b294ccd54165303917dec987f64df43e1  v$pkgver.tar.gz"
 makedepends="rustup"
-needs_toolchain="musl"
+needs_toolchain="musl gcc-musl"
 
 build() {
-    local target="$SRCDIR/x86_64-zainium-linux-musl.json"
-    cd "elevate-pam-$_commit"
-
-    export LD_LIBRARY_PATH=/usr/lib:/lib
-    rustup-init -y -q --default-toolchain none --profile minimal
+    export PATH="/overlayer/syshub/bin:$PATH"
+    rustup-init -y -q --profile minimal --default-toolchain stable --target x86_64-unknown-linux-musl
     export PATH="$HOME/.cargo/bin:$PATH"
-    rustup toolchain install "$_nightly" --profile minimal --component rust-src
 
+    # baked into the binary at build time (build.rs reads it)
     export ELEVATE_PAM_CONFIG_PATH=/overlayer/syshub/etc/elevate-pam/elevate-pam.toml
-    RUSTFLAGS="-C target-feature=-crt-static -L/overlayer/syshub/lib -C link-arg=-Wl,-dynamic-linker=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 -C link-arg=-Wl,-rpath=/overlayer/syshub/lib" \
-        cargo "+$_nightly" build --release \
-        --workspace --features elevate-pam/legacy_pamd \
-        -Z json-target-spec \
-        --target "$target" \
-        -Z build-std=core,alloc,std,panic_abort \
-        --config 'target.x86_64-zainium-linux-musl.linker="cc"'
+    RUSTFLAGS="-C target-feature=-crt-static -C linker=x86_64-zainium-linux-musl-gcc -L/overlayer/syshub/lib -C link-arg=-Wl,-dynamic-linker=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 -C link-arg=-Wl,-rpath=/overlayer/syshub/lib" \
+        cargo build --release --workspace --features elevate-pam/legacy_pamd \
+        --target x86_64-unknown-linux-musl
 }
 
 package() {
-    local out="target/x86_64-zainium-linux-musl/release"
+    local out="target/x86_64-unknown-linux-musl/release"
     mkdir -p "$PAYLOAD_DIR/lib/security" "$PAYLOAD_DIR/include/security"
 
     # elevate dlopens libelevate_pam.so.0; classic libpam.so only with ELEVATE_ALLOW_LIBPAM=1
