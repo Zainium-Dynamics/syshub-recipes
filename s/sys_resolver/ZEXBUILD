@@ -1,15 +1,13 @@
 maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
 pkgname=sys_resolver
-pkgver=0.4.0
+pkgver=0.4.1
 pkgrel=0
-_commit=07e86245c4d0a8de107f3cd461f7fc0124ab6328
-source="https://github.com/Zainium-Dynamics/sys_resolver/archive/$_commit.tar.gz"
-sha256sums="3fb0f10646549822323f7d4eb49f6bf80b5af4c57e4c2cdeaff1012a9cc625dd  $_commit.tar.gz"
+source="https://github.com/Zainium-Dynamics/sys_resolver/archive/refs/tags/v$pkgver.tar.gz"
+sha256sums="96216856c4cf6c950df72171091409eaa62432313e0857fd4b5de92c760e32f8  v$pkgver.tar.gz"
 makedepends="rustup"
 needs_toolchain="musl gcc-musl"
 
 build() {
-    cd "sys_resolver-$_commit"
     export PATH="/overlayer/syshub/bin:$PATH"
     rustup-init -y -q --profile minimal --default-toolchain stable --target x86_64-unknown-linux-musl
     export PATH="$HOME/.cargo/bin:$PATH"
@@ -23,7 +21,7 @@ build() {
 }
 
 package() {
-    # still in sys_resolver-$_commit from build()
+    # still in sys_resolver-$pkgver from build()
     mkdir -p "$PAYLOAD_DIR/lib" "$PAYLOAD_DIR/bin"
     cp target/libsys_resolver.so "$PAYLOAD_DIR/lib/"
     cp target/x86_64-unknown-linux-musl/release/sys-resolver "$PAYLOAD_DIR/bin/"
